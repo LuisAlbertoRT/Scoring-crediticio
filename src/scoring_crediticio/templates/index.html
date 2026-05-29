@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scoring de Crédito</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <main>
+        <h1>Scoring de Crédito</h1>
+        <p>Ingrese los datos del cliente para obtener una probabilidad de aprobación.</p>
+
+        <form id="scoring-form">
+            <div class="grid">
+                <label>Edad<input name="edad" type="number" min="18" max="75" value="30" required /></label>
+                <label>Ingreso mensual<input name="ingreso_mensual" type="number" min="0" step="100" value="3200" required /></label>
+                <label>Deuda total<input name="deuda_total" type="number" min="0" step="100" value="500" required /></label>
+                <label>Antigüedad laboral (años)<input name="antiguedad_laboral_anios" type="number" min="0" max="50" value="3" required /></label>
+                <label>Estado civil
+                    <select name="estado_civil" required>
+                        <option value="soltero">Soltero</option>
+                        <option value="casado">Casado</option>
+                        <option value="divorciado">Divorciado</option>
+                        <option value="viudo">Viudo</option>
+                    </select>
+                </label>
+                <label>Tipo de empleo
+                    <select name="tipo_empleo" required>
+                        <option value="asalariado">Asalariado</option>
+                        <option value="independiente">Independiente</option>
+                        <option value="desempleado">Desempleado</option>
+                    </select>
+                </label>
+                <label>Educación
+                    <select name="educacion" required>
+                        <option value="primaria">Primaria</option>
+                        <option value="secundaria">Secundaria</option>
+                        <option value="universitario">Universitario</option>
+                        <option value="posgrado">Posgrado</option>
+                    </select>
+                </label>
+            </div>
+
+            <button type="submit">Calcular scoring</button>
+        </form>
+
+        <section id="resultado" class="resultado hidden">
+            <h2>Resultado</h2>
+            <p><strong>Probabilidad de aprobación:</strong> <span id="probabilidad"></span></p>
+            <p><strong>Decisión:</strong> <span id="decision"></span></p>
+        </section>
+
+        <section class="nota">
+            <p>Esta es una interfaz de demostración conectada al backend de scoring.</p>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

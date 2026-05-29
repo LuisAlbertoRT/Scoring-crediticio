@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scoring-crediticio"
+version = "0.1.0"
+description = "Proyecto de scoring de crédito escalable en Python"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.urls]
+homepage = "https://example.com"
+repository = "https://example.com/repo"
+
+[project.dependencies]
+pandas = ">=2.0"
+scikit-learn = ">=1.3"
+joblib = ">=1.3"
+fastapi = ">=0.111"
+uvicorn = ">=0.23"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["scoring_crediticio*"]
